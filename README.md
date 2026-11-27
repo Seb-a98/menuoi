@@ -6,8 +6,8 @@ Multilingual (EN/VI/KO/ZH) "explained" QR menus for tourist-facing restaurants i
 | Path | What it is |
 |---|---|
 | `menus/<slug>.json` | One restaurant's menu data (the only file you edit per customer) |
-| `build.py` | Turns every menu JSON into `site/m/<slug>/` (menu page, `qr.svg`, printable `card.html`) |
-| `site/index.html` | Landing page for restaurant owners (Vietnamese) |
+| `build.py` | Turns every menu JSON into `docs/m/<slug>/` (menu page, `qr.svg`, printable `card.html`) |
+| `docs/index.html` | Landing page for restaurant owners (Vietnamese) |
 | `order.py` | Order records and offline VietQR payment codes |
 | `config.example.json` | Template for bank details. The real `config.local.json` is git-ignored |
 | `private/` | Orders and payment QR codes. Never publish this folder |
@@ -31,4 +31,4 @@ Multilingual (EN/VI/KO/ZH) "explained" QR menus for tourist-facing restaurants i
 4. Run `order.py paid <ID>` only after the money shows up in the bank app. Then add it to `business/finances.md`.
 
 ## Local preview
-`python -m http.server 8765 --directory site`, then open http://localhost:8765
+`python -m http.server 8765 --directory docs`, then open http://localhost:8765

@@ -5,9 +5,9 @@ Usage:
     python build.py --base-url https://menuoi.example   # URL encoded in QR codes
 
 Each menus/<slug>.json becomes:
-    site/m/<slug>/index.html   mobile menu (works without JavaScript)
-    site/m/<slug>/qr.svg       QR code pointing at the menu
-    site/m/<slug>/card.html    printable table card
+    docs/m/<slug>/index.html   mobile menu (works without JavaScript)
+    docs/m/<slug>/qr.svg       QR code pointing at the menu
+    docs/m/<slug>/card.html    printable table card
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import segno
 
 ROOT = Path(__file__).resolve().parent
 MENUS = ROOT / "menus"
-SITE = ROOT / "site"
+SITE = ROOT / "docs"
 
 LANG_LABEL = {"en": "EN", "vi": "VI", "ko": "한국어", "zh": "中文"}
 
