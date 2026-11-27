@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Menu Ơi — Thực đơn 4 ngôn ngữ cho quán ăn đón khách nước ngoài</title>
+<meta name="description" content="Biến thực đơn giấy thành thực đơn QR tiếng Anh, Hàn, Trung, Việt có giải thích từng món. Gửi ảnh menu, nhận mã QR trong 24 giờ. Làm thử miễn phí 10 món.">
+<meta property="og:title" content="Menu Ơi — Khách nước ngoài hiểu từng món của quán bạn">
+<meta property="og:description" content="Thực đơn QR 4 ngôn ngữ, giải thích món, dị ứng, độ cay. Làm thử miễn phí.">
+<meta name="theme-color" content="#C8402A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8402A'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3EƠi%3C/text%3E%3C/svg%3E">
+<style>
+:root{--chili:#C8402A;--chili-d:#A3311F;--herb:#2F7D4F;--rice:#FFF8EE;--ink:#1F1A17;--muted:#6B625C;--line:#EADFD2}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;color:var(--ink);background:var(--rice);line-height:1.55}
+a{color:var(--chili)}
+.wrap{max-width:1080px;margin:auto;padding:0 1.2rem}
+header.top{display:flex;align-items:center;justify-content:space-between;padding:1rem 0}
+.logo{display:flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.25rem;text-decoration:none;color:var(--ink)}
+.logo .bubble{background:var(--chili);color:#fff;border-radius:12px 12px 12px 3px;padding:.15rem .5rem;font-size:1rem}
+.top nav a{margin-left:1rem;text-decoration:none;color:var(--ink);font-size:.95rem}
+.btn{display:inline-block;background:var(--chili);color:#fff;text-decoration:none;font-weight:700;padding:.8rem 1.2rem;border-radius:12px;border:0;cursor:pointer;font:inherit}
+.btn:hover{background:var(--chili-d)}
+.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;padding:2rem 0 3rem}
+.hero h1{font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.15;margin:0 0 1rem}
+.hero h1 em{font-style:normal;color:var(--chili)}
+.hero p.lead{font-size:1.12rem;color:#3d3530;margin:0 0 1.4rem}
+.hero .cta{display:flex;gap:.6rem;flex-wrap:wrap}
+.hero small{display:block;margin-top:.8rem;color:var(--muted)}
+.phone{width:300px;max-width:100%;height:600px;margin:auto;border:10px solid var(--ink);border-radius:36px;overflow:hidden;background:#fff;box-shadow:0 20px 50px rgba(31,26,23,.18)}
+.phone iframe{width:100%;height:100%;border:0}
+section{padding:3rem 0}
+section h2{font-size:clamp(1.5rem,3vw,2.1rem);margin:0 0 .6rem;line-height:1.2}
+section .intro{color:var(--muted);max-width:640px;margin:0 0 1.8rem}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.card{background:var(--rice);border:1px solid var(--line);border-radius:16px;padding:1.2rem}
+.alt .card{background:var(--rice)}
+.card h3{margin:.2rem 0 .4rem;font-size:1.08rem}
+.card p{margin:0;color:#3d3530}
+.icon{font-size:1.6rem}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.bad,.good{border-radius:16px;padding:1.2rem;border:1px solid var(--line)}
+.bad{background:#fff}
+.good{background:#F1FAF4;border-color:#BFE3CB}
+.bad .tag,.good .tag{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.bad .tag{color:var(--muted)} .good .tag{color:var(--herb)}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:.95rem;background:#F4EDE4;padding:.6rem .8rem;border-radius:10px;margin:.6rem 0}
+.good .mono{background:#fff}
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.step{position:relative;padding-top:2.6rem}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:2rem;height:2rem;border-radius:50%;background:var(--chili);color:#fff;font-weight:800;display:grid;place-items:center}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;align-items:stretch}
+.plan{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:flex;flex-direction:column}
+.plan.feature{border:2px solid var(--chili);box-shadow:0 12px 30px rgba(200,64,42,.12)}
+.plan .name{font-weight:700;color:var(--muted)}
+.plan .amt{font-size:2rem;font-weight:800;margin:.3rem 0}
+.plan .amt small{font-size:.95rem;font-weight:500;color:var(--muted)}
+.plan ul{padding-left:1.1rem;margin:.6rem 0 1.2rem;flex:1}
+.plan li{margin:.25rem 0}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.95rem}
+th,td{padding:.7rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#F4EDE4}
+td.y{color:var(--herb);font-weight:700} td.n{color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:.6rem}
+summary{cursor:pointer;font-weight:700}
+details p{margin:.6rem 0 0;color:#3d3530}
+.demo-box{display:grid;grid-template-columns:auto 1fr;gap:1.5rem;align-items:center}
+.demo-box img{width:180px;height:180px;background:#fff;border-radius:12px;border:1px solid var(--line);padding:6px}
+.contact{background:var(--ink);color:#fff;border-radius:22px;padding:2rem}
+.contact h2{color:#fff}
+.contact p{color:#E9DFD6}
+.contact .btn{background:#fff;color:var(--ink)}
+footer{color:var(--muted);font-size:.88rem;padding:2rem 0 3rem;text-align:center}
+@media (max-width:820px){
+  .hero,.grid3,.grid2,.compare,.steps,.price-grid,.demo-box{grid-template-columns:1fr}
+  .top nav{display:none}
+  .phone{height:540px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#"><span class="bubble">Ơi</span> Menu Ơi</a>
+    <nav><a href="#demo">Xem mẫu</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a><a class="btn" href="#lien-he">Làm thử miễn phí</a></nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Khách nước ngoài <em>hiểu từng món</em> trong thực đơn của quán bạn.</h1>
+      <p class="lead">Menu Ơi biến thực đơn giấy thành thực đơn QR <b>tiếng Anh, Hàn, Trung và Việt</b>, có giải thích món, độ cay và thành phần dễ gây dị ứng. Gửi ảnh menu hôm nay, nhận mã QR trong 24 giờ.</p>
+      <div class="cta">
+        <a class="btn" href="#lien-he">Làm thử miễn phí 10 món</a>
+        <a class="btn ghost" href="m/demo-saigon/" target="_blank" rel="noopener">Mở thực đơn mẫu ↗</a>
+      </div>
+      <small>Không cần cài app · Không cần máy tính bảng · Duyệt xong mới thanh toán</small>
+    </div>
+    <div class="phone" aria-label="Thực đơn mẫu trên điện thoại"><iframe src="m/demo-saigon/" title="Thực đơn mẫu Menu Ơi" loading="lazy"></iframe></div>
+  </div>
+</div>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Dịch tên món thôi là chưa đủ.</h2>
+    <p class="intro">Khách nước ngoài chưa từng ăn “bún thịt nướng” sẽ không biết món đó là gì, chỉ đọc tên tiếng Anh thì vẫn chưa hình dung được. Nhiều khách đành chỉ tay vào hình, hoặc gọi đúng một món quen là phở.</p>
+    <div class="compare">
+      <div class="bad">
+        <span class="tag">Menu dịch kiểu thường gặp</span>
+        <div class="mono">Bún thịt nướng chả giò ....... 60k<br>Noodle grilled meat spring roll</div>
+        <p>Thịt gì? Ăn nóng hay lạnh? Có đậu phộng không, khi khách bị dị ứng? Nhân viên phải giải thích lại từ đầu, mà nhiều khi không đủ tiếng Anh để giải thích.</p>
+      </div>
+      <div class="good">
+        <span class="tag">Với Menu Ơi</span>
+        <div class="mono"><b>Grilled Pork &amp; Spring Roll Noodle Bowl</b> · 60.000₫ (≈ $2.31)<br>Cool rice vermicelli topped with charcoal-grilled pork, a crispy spring roll, herbs, pickles and crushed peanuts. Pour the fish-sauce dressing over and mix.<br><i>Contains: pork, shrimp, peanuts, fish sauce</i></div>
+        <p>Khách hiểu món, yên tâm gọi thêm món mới. Ở chế độ tiếng Hàn và tiếng Trung, khách cũng đọc được nội dung tương tự.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Mọi thứ khách cần để gọi món, ngay trên điện thoại của họ.</h2>
+    <p class="intro">Khách quét mã QR bằng camera là xem được, không phải tải app, không phải đăng nhập.</p>
+    <div class="grid3">
+      <div class="card"><div class="icon">🗣️</div><h3>Giải thích từng món</h3><p>Mỗi món có một câu mô tả dễ hiểu: nguyên liệu chính, cách ăn, ăn nóng hay lạnh.</p></div>
+      <div class="card"><div class="icon">🌶️</div><h3>Độ cay &amp; dị ứng</h3><p>Ghi rõ món cay, món chay, món có đậu phộng, tôm, sữa, gluten. Khách dị ứng yên tâm hơn, nhân viên đỡ phải trả lời.</p></div>
+      <div class="card"><div class="icon">🧾</div><h3>“Đưa màn hình cho nhân viên”</h3><p>Khách bấm chọn món, màn hình hiện <b>tên món bằng tiếng Việt, chữ to</b>, kèm yêu cầu như “Không cay”, “Không rau mùi”. Nhân viên đọc là hiểu ngay.</p></div>
+      <div class="card"><div class="icon">🌏</div><h3>4 ngôn ngữ</h3><p>Anh · Việt · Hàn · Trung. Điện thoại của khách cài ngôn ngữ nào, menu tự mở bằng ngôn ngữ đó.</p></div>
+      <div class="card"><div class="icon">💵</div><h3>Giá quy đổi USD</h3><p>Hiện thêm giá tham khảo bằng đô la để khách nước ngoài dễ ước lượng. Giá chính vẫn là VNĐ.</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>Đổi giá trong 24 giờ</h3><p>Đổi giá hay thêm món mới, chỉ cần nhắn tin. Không phải in lại menu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="demo">
+  <div class="wrap">
+    <h2>Thử ngay: quét mã bằng điện thoại.</h2>
+    <div class="demo-box">
+      <img src="m/demo-saigon/qr.svg" alt="Mã QR mở thực đơn mẫu">
+      <div>
+        <p class="intro" style="margin-bottom:1rem">Đây là thực đơn mẫu của một quán <b>giả định</b> ở Quận 1, gồm 18 món Sài Gòn quen thuộc. Hãy thử đổi ngôn ngữ, bấm “+ Add” vài món rồi mở “My order” để xem màn hình khách đưa cho nhân viên.</p>
+        <a class="btn ghost" href="m/demo-saigon/" target="_blank" rel="noopener">Mở thực đơn mẫu ↗</a>
+        <a class="btn ghost" href="m/demo-saigon/card.html" target="_blank" rel="noopener">Xem mẫu thẻ QR để bàn ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>3 bước, không cần biết công nghệ.</h2>
+    <div class="steps">
+      <div class="step"><h3>Chụp ảnh menu</h3><p>Gửi ảnh thực đơn hiện tại (giấy, bảng, hay ảnh trên Facebook đều được).</p></div>
+      <div class="step"><h3>Duyệt bản nháp</h3><p>Trong 24 giờ, bạn nhận đường link thực đơn 4 ngôn ngữ. Xem trên điện thoại, muốn sửa gì cứ nhắn.</p></div>
+      <div class="step"><h3>Đặt mã QR lên bàn</h3><p>Bạn nhận file thẻ QR, in ở tiệm in gần nhà là đặt lên bàn được ngay.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="bang-gia">
+  <div class="wrap">
+    <h2>Bảng giá rõ ràng. Duyệt xong mới trả tiền.</h2>
+    <p class="intro">Không có phí ẩn, không ràng buộc hợp đồng. Thanh toán bằng chuyển khoản ngân hàng hoặc quét VietQR.</p>
+    <div class="price-grid">
+      <div class="plan">
+        <span class="name">Làm thử</span>
+        <div class="amt">0₫</div>
+        <ul><li>10 món đầu tiên của quán bạn</li><li>Đủ 4 ngôn ngữ</li><li>Xem ngay trên điện thoại</li></ul>
+        <a class="btn ghost" href="#lien-he">Nhận bản thử</a>
+      </div>
+      <div class="plan feature">
+        <span class="name">Khởi đầu · phổ biến nhất</span>
+        <div class="amt">390.000₫ <small>một lần</small></div>
+        <ul><li>Toàn bộ thực đơn (tối đa 60 món)</li><li>Anh · Việt · Hàn · Trung</li><li>File in thẻ QR để bàn</li><li>3 tháng lưu trữ &amp; cập nhật miễn phí</li><li>Sửa lỗi dịch miễn phí</li></ul>
+        <a class="btn" href="#lien-he">Bắt đầu</a>
+      </div>
+      <div class="plan">
+        <span class="name">Duy trì (tùy chọn)</span>
+        <div class="amt">79.000₫ <small>/ tháng</small></div>
+        <ul><li>Bắt đầu sau 3 tháng miễn phí</li><li>Đổi giá, thêm món không giới hạn</li><li>Cập nhật trong 24 giờ</li><li>Dừng bất cứ lúc nào</li></ul>
+        <a class="btn ghost" href="#lien-he">Hỏi thêm</a>
+      </div>
+    </div>
+    <p style="margin-top:1rem;color:var(--muted)">Dịch vụ thêm: chỉnh trang Google Maps của quán (mô tả tiếng Anh, giờ mở cửa, gắn link thực đơn), <b>200.000₫</b> một lần.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>So với những cách khác</h2>
+    <div style="overflow-x:auto">
+    <table>
+      <tr><th></th><th>Menu Ơi</th><th>Tự dịch bằng Google Translate</th><th>App QR menu tự làm</th><th>Thuê dịch &amp; in menu</th></tr>
+      <tr><td>Giải thích món cho khách nước ngoài</td><td class="y">Có</td><td class="n">Không, chỉ dịch từng chữ</td><td class="n">Bạn tự viết</td><td class="n">Thường không</td></tr>
+      <tr><td>Bạn phải tự nhập liệu</td><td class="y">Không, chúng tôi làm hết</td><td class="n">Có</td><td class="n">Có</td><td class="y">Không</td></tr>
+      <tr><td>Số ngôn ngữ</td><td class="y">4</td><td>Tùy bạn</td><td>Tùy gói</td><td class="n">Thường 1–2</td></tr>
+      <tr><td>Đổi giá</td><td class="y">Nhắn tin, xong trong 24h</td><td class="n">Làm lại</td><td>Tự sửa</td><td class="n">In lại</td></tr>
+      <tr><td>Màn hình gọi món tiếng Việt cho nhân viên</td><td class="y">Có</td><td class="n">Không</td><td class="n">Hiếm</td><td class="n">Không</td></tr>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="hoi-dap">
+  <div class="wrap">
+    <h2>Câu hỏi thường gặp</h2>
+    <details><summary>Bản dịch có chính xác không?</summary><p>Bản tiếng Anh được viết và rà soát kỹ từng món. Bản tiếng Hàn và tiếng Trung có sự hỗ trợ của AI và được ghi chú rõ trên thực đơn. Khách hoặc bạn phát hiện chỗ nào chưa đúng, chúng tôi sửa miễn phí.</p></details>
+    <details><summary>Quán tôi đã dùng phần mềm bán hàng / gọi món QR rồi thì sao?</summary><p>Vẫn dùng chung được. Menu Ơi là thực đơn để khách <i>đọc và hiểu</i>. Bạn có thể đặt mã QR Menu Ơi cạnh mã gọi món hiện tại, hoặc gắn link vào trang Google Maps và Facebook của quán.</p></details>
+    <details><summary>Khách có phải tải app không?</summary><p>Không. Khách mở camera điện thoại, quét mã là thực đơn hiện ra trên trình duyệt.</p></details>
+    <details><summary>Sau 3 tháng, nếu tôi không trả phí duy trì thì sao?</summary><p>Chúng tôi gửi bạn bản thực đơn hoàn chỉnh (file HTML và PDF) để bạn giữ. Phí duy trì là tùy chọn.</p></details>
+    <details><summary>Tôi thanh toán thế nào?</summary><p>Bạn duyệt bản hoàn chỉnh trước, sau đó chuyển khoản hoặc quét mã VietQR. Mỗi đơn có mã đơn riêng ghi trong nội dung chuyển khoản để đối soát.</p></details>
+    <details><summary>Ai làm Menu Ơi?</summary><p>Menu Ơi là dự án khởi nghiệp nhỏ của một học sinh ở TP.HCM, thực hiện cùng phụ huynh. Chúng tôi làm từng menu bằng tay, có công cụ AI hỗ trợ dịch thuật.</p></details>
+  </div>
+</section>
+
+<section id="lien-he">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Nhận bản thử miễn phí 10 món</h2>
+      <p>Gửi ảnh thực đơn của quán kèm tên quán. Chúng tôi gửi lại đường link thực đơn thử trong vòng 24 giờ, hoàn toàn miễn phí và không ràng buộc.</p>
+      <!-- CONTACT: the Zalo/email link goes here only after the owner approves publishing contact details. -->
+      <p><b>Kênh liên hệ sẽ được cập nhật khi chính thức ra mắt.</b></p>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <footer>© 2026 Menu Ơi · TP. Hồ Chí Minh · Thực đơn mẫu trên trang này là của một quán giả định, chỉ để minh họa.</footer>
+</div>
+</body>
+</html>

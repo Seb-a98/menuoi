@@ -1,0 +1,239 @@
+{
+  "slug": "demo-saigon",
+  "is_demo": true,
+  "name": {"vi": "Bếp Mẫu Sài Gòn", "en": "Saigon Demo Kitchen", "ko": "사이공 데모 키친", "zh": "西贡示范厨房"},
+  "tagline": {
+    "vi": "Món Sài Gòn quen thuộc — thực đơn mẫu của Menu Ơi",
+    "en": "Saigon favourites, explained — a Menu Ơi sample menu",
+    "ko": "사이공 대표 음식을 쉽게 설명한 Menu Ơi 샘플 메뉴",
+    "zh": "西贡经典美食，一看就懂 — Menu Ơi 示例菜单"
+  },
+  "address": "Quận 1, TP.HCM (giả định / fictional)",
+  "hours": "07:00–22:00",
+  "languages": ["en", "vi", "ko", "zh"],
+  "usd_rate": 26000,
+  "categories": [
+    {
+      "id": "mains",
+      "name": {"en": "Mains", "vi": "Món chính", "ko": "메인 요리", "zh": "主食"},
+      "items": [
+        {
+          "id": "com-tam", "vi_name": "Cơm tấm sườn bì chả", "price": 60000, "popular": true,
+          "contains": ["pork", "egg", "fish"],
+          "name": {"en": "Broken Rice with Grilled Pork Chop", "ko": "껌땀 (돼지갈비 덮밥)", "zh": "碎米饭配烤猪排"},
+          "desc": {
+            "en": "Saigon's signature dish: fragrant broken rice, a lemongrass-grilled pork chop, shredded pork skin and a steamed egg-and-pork cake. Served with sweet fish-sauce dressing and pickles.",
+            "vi": "Cơm tấm, sườn nướng, bì, chả trứng, mỡ hành, nước mắm chua ngọt, đồ chua.",
+            "ko": "사이공 대표 음식. 향긋한 싸라기 쌀밥에 레몬그라스로 구운 돼지갈비, 채 썬 돼지껍질, 달걀·돼지고기 찜을 곁들이고 달콤한 피시소스 드레싱과 절임 채소가 함께 나옵니다.",
+            "zh": "西贡招牌美食：香软碎米饭、香茅烤猪排、猪皮丝和蒸蛋肉饼，配甜鱼露酱汁和腌菜。"
+          }
+        },
+        {
+          "id": "pho-bo", "vi_name": "Phở bò tái chín", "price": 65000, "popular": true,
+          "contains": ["beef", "fish"],
+          "name": {"en": "Beef Pho (rice noodle soup)", "ko": "퍼보 (소고기 쌀국수)", "zh": "越南牛肉河粉"},
+          "desc": {
+            "en": "Slow-simmered beef bone broth with flat rice noodles, rare and well-done beef. Herbs, bean sprouts, lime and chili come on the side — add as you like.",
+            "vi": "Nước dùng xương bò hầm lâu, bánh phở, bò tái và chín, kèm rau thơm, giá, chanh, ớt.",
+            "ko": "오랜 시간 우려낸 소뼈 육수에 납작한 쌀국수, 살짝 익힌 소고기와 완전히 익힌 소고기를 올렸습니다. 허브, 숙주, 라임, 고추는 따로 나와 취향껏 넣어 드세요.",
+            "zh": "慢火熬制的牛骨汤，配扁米粉、生牛肉片和熟牛肉片。香草、豆芽、青柠和辣椒另上，按口味添加。"
+          }
+        },
+        {
+          "id": "bun-bo-hue", "vi_name": "Bún bò Huế", "price": 65000, "spice": 2,
+          "contains": ["beef", "pork", "shellfish", "fish"],
+          "name": {"en": "Spicy Huế-style Beef Noodle Soup", "ko": "분보후에 (후에식 매운 소고기 쌀국수)", "zh": "顺化牛肉米粉"},
+          "desc": {
+            "en": "Lemongrass-and-chili beef broth with thick round rice noodles, beef shank and pork. Bold, fragrant and spicy.",
+            "vi": "Nước dùng sả ớt đậm đà, bún sợi to, bắp bò, giò heo.",
+            "ko": "레몬그라스와 고추로 맛을 낸 소고기 육수에 굵은 쌀국수, 소 정강이살, 돼지고기를 넣었습니다. 진하고 매콤해요.",
+            "zh": "香茅辣椒牛骨汤配粗圆米粉、牛腱和猪肉，味道浓郁香辣。"
+          }
+        },
+        {
+          "id": "bun-thit-nuong", "vi_name": "Bún thịt nướng chả giò", "price": 60000,
+          "contains": ["pork", "shellfish", "peanut", "fish"],
+          "name": {"en": "Grilled Pork & Spring Roll Noodle Bowl", "ko": "분팃느엉 (숯불 돼지고기 비빔 쌀국수)", "zh": "烤肉春卷米线"},
+          "desc": {
+            "en": "Cool rice vermicelli topped with charcoal-grilled pork, a crispy spring roll, herbs, pickles and crushed peanuts. Pour the fish-sauce dressing over and mix.",
+            "vi": "Bún, thịt nướng than, chả giò, rau thơm, đồ chua, đậu phộng, nước mắm.",
+            "ko": "차가운 쌀국수 위에 숯불에 구운 돼지고기, 바삭한 스프링롤, 허브, 절임 채소, 다진 땅콩을 올렸습니다. 피시소스 드레싱을 부어 비벼 드세요.",
+            "zh": "凉米线配炭烤猪肉、炸春卷、香草、腌菜和花生碎。淋上鱼露汁拌匀食用。"
+          }
+        },
+        {
+          "id": "hu-tieu", "vi_name": "Hủ tiếu Nam Vang", "price": 60000,
+          "contains": ["pork", "shellfish", "egg", "fish"],
+          "name": {"en": "Phnom Penh-style Noodle Soup", "ko": "후띠우 남방 (프놈펜식 쌀국수)", "zh": "金边粿条"},
+          "desc": {
+            "en": "Clear, slightly sweet pork broth with chewy rice noodles, shrimp, sliced pork, quail egg and fried garlic. Ask for “khô” (dry) to get the soup on the side.",
+            "vi": "Hủ tiếu nước hoặc khô, tôm, thịt, trứng cút, tỏi phi.",
+            "ko": "맑고 은은하게 단맛이 나는 돼지뼈 육수에 쫄깃한 쌀국수, 새우, 돼지고기, 메추리알, 튀긴 마늘을 넣었습니다. ‘코(khô)’로 주문하면 국물이 따로 나옵니다.",
+            "zh": "清甜猪骨汤配有嚼劲的粿条、虾、猪肉片、鹌鹑蛋和炸蒜。点“khô”（干拌）则汤另上。"
+          }
+        },
+        {
+          "id": "banh-mi", "vi_name": "Bánh mì thịt", "price": 35000, "spice": 1,
+          "contains": ["pork", "gluten", "egg"],
+          "name": {"en": "Bánh Mì (Vietnamese baguette sandwich)", "ko": "반미 (베트남식 바게트 샌드위치)", "zh": "越南法棍三明治"},
+          "desc": {
+            "en": "Crackly baguette with pâté, cold cuts, pickled carrot and daikon, cucumber, cilantro and a little chili.",
+            "vi": "Bánh mì pate, chả lụa, thịt nguội, đồ chua, dưa leo, ngò, ớt.",
+            "ko": "바삭한 바게트에 파테, 햄, 당근·무 절임, 오이, 고수, 약간의 고추를 넣었습니다.",
+            "zh": "酥脆法棍夹肝酱、冷切肉、腌胡萝卜和白萝卜、黄瓜、香菜和少许辣椒。"
+          }
+        },
+        {
+          "id": "dau-hu", "vi_name": "Đậu hũ sốt cà chua (chay)", "price": 50000, "veg": true,
+          "contains": ["soy"],
+          "name": {"en": "Tofu in Tomato Sauce", "ko": "토마토소스 두부조림", "zh": "番茄烧豆腐"},
+          "desc": {
+            "en": "Fried tofu simmered in a light tomato and scallion sauce. Made without meat or fish sauce.",
+            "vi": "Đậu hũ chiên sốt cà chua, không thịt, không nước mắm.",
+            "ko": "튀긴 두부를 토마토와 파 소스에 조렸습니다. 고기와 피시소스를 넣지 않았습니다.",
+            "zh": "炸豆腐用番茄葱花酱汁焖煮，不含肉和鱼露。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "starters",
+      "name": {"en": "Starters & sides", "vi": "Khai vị & món phụ", "ko": "전채·사이드", "zh": "小吃与配菜"},
+      "items": [
+        {
+          "id": "banh-xeo", "vi_name": "Bánh xèo", "price": 75000, "popular": true,
+          "contains": ["shellfish", "pork", "fish"],
+          "name": {"en": "Sizzling Crispy Pancake", "ko": "반쎄오 (바삭한 베트남 부침개)", "zh": "越南煎饼"},
+          "desc": {
+            "en": "A large, crispy rice-flour and turmeric crêpe filled with shrimp, pork and bean sprouts. Wrap pieces in lettuce and herbs, then dip in fish sauce. Good for sharing.",
+            "vi": "Bánh xèo giòn nhân tôm, thịt, giá; ăn kèm rau sống và nước mắm.",
+            "ko": "쌀가루와 강황으로 만든 바삭한 대형 크레페에 새우, 돼지고기, 숙주를 넣었습니다. 상추와 허브에 싸서 피시소스에 찍어 드세요. 나눠 먹기 좋아요.",
+            "zh": "用米粉和姜黄煎成的香脆大薄饼，内馅有虾、猪肉和豆芽。用生菜和香草包着蘸鱼露吃，适合分享。"
+          }
+        },
+        {
+          "id": "goi-cuon", "vi_name": "Gỏi cuốn (2 cuốn)", "price": 40000,
+          "contains": ["shellfish", "pork", "peanut", "soy"],
+          "name": {"en": "Fresh Summer Rolls (2 pcs)", "ko": "고이꾸온 (생 스프링롤, 2개)", "zh": "越南鲜春卷（2条）"},
+          "desc": {
+            "en": "Soft rice-paper rolls with shrimp, pork, vermicelli and fresh herbs — not fried. Dip in peanut-hoisin sauce.",
+            "vi": "Gỏi cuốn tôm thịt, bún, rau sống, chấm tương đậu phộng.",
+            "ko": "새우, 돼지고기, 쌀국수, 신선한 허브를 부드러운 라이스페이퍼로 말았습니다. 튀기지 않았어요. 땅콩 호이신 소스에 찍어 드세요.",
+            "zh": "软米纸包着虾、猪肉、米线和新鲜香草，不是油炸的。蘸花生海鲜酱吃。"
+          }
+        },
+        {
+          "id": "cha-gio", "vi_name": "Chả giò (4 cuốn)", "price": 45000,
+          "contains": ["pork", "shellfish", "egg", "fish"],
+          "name": {"en": "Crispy Fried Spring Rolls (4 pcs)", "ko": "짜조 (튀김 스프링롤, 4개)", "zh": "炸春卷（4条）"},
+          "desc": {
+            "en": "Golden fried rolls filled with minced pork, shrimp, taro and glass noodles. Wrap in lettuce and dip in sweet fish sauce.",
+            "vi": "Chả giò nhân thịt, tôm, khoai môn, miến; chấm nước mắm.",
+            "ko": "다진 돼지고기, 새우, 토란, 당면을 넣어 노릇하게 튀겼습니다. 상추에 싸서 달콤한 피시소스에 찍어 드세요.",
+            "zh": "金黄酥脆，内馅为猪肉末、虾、芋头和粉丝。用生菜包着蘸甜鱼露吃。"
+          }
+        },
+        {
+          "id": "bo-la-lot", "vi_name": "Bò lá lốt", "price": 70000,
+          "contains": ["beef", "peanut", "fish"],
+          "name": {"en": "Beef Grilled in Betel Leaves", "ko": "보라롯 (라롯잎 소고기 구이)", "zh": "假蒟叶烤牛肉卷"},
+          "desc": {
+            "en": "Seasoned minced beef wrapped in wild betel leaves and grilled — smoky and peppery. Topped with scallion oil and peanuts; eat with rice noodles and herbs.",
+            "vi": "Bò cuốn lá lốt nướng, mỡ hành, đậu phộng, ăn kèm bún và rau.",
+            "ko": "양념한 다진 소고기를 라롯잎에 싸서 구웠습니다. 은은한 훈연향과 후추향이 나요. 파기름과 땅콩을 올려 쌀국수, 허브와 함께 드세요.",
+            "zh": "调味牛肉末用假蒟叶包裹后烤制，带有烟熏和胡椒香气。撒葱油和花生，配米线和香草吃。"
+          }
+        },
+        {
+          "id": "rau-muong", "vi_name": "Rau muống xào tỏi", "price": 45000,
+          "contains": ["fish"],
+          "name": {"en": "Stir-fried Morning Glory with Garlic", "ko": "모닝글로리 마늘볶음", "zh": "蒜蓉炒空心菜"},
+          "desc": {
+            "en": "Crunchy water spinach wok-fried with plenty of garlic. The classic green side to share.",
+            "vi": "Rau muống xào tỏi giòn.",
+            "ko": "아삭한 공심채를 마늘과 함께 센 불에 볶았습니다. 함께 나눠 먹기 좋은 대표 채소 요리.",
+            "zh": "爽脆空心菜加大量蒜蓉大火快炒，经典的分享配菜。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "drinks",
+      "name": {"en": "Drinks", "vi": "Đồ uống", "ko": "음료", "zh": "饮品"},
+      "items": [
+        {
+          "id": "ca-phe-sua-da", "vi_name": "Cà phê sữa đá", "price": 30000, "popular": true,
+          "contains": ["dairy"],
+          "name": {"en": "Iced Coffee with Condensed Milk", "ko": "카페 쓰어 다 (연유 아이스커피)", "zh": "越南冰炼乳咖啡"},
+          "desc": {
+            "en": "Strong Vietnamese drip coffee over ice with sweetened condensed milk. Strong and sweet!",
+            "vi": "Cà phê phin, sữa đặc, đá.",
+            "ko": "진한 베트남식 드립 커피에 연유와 얼음을 넣었습니다. 진하고 달아요!",
+            "zh": "浓郁的越南滴漏咖啡加炼乳和冰块，又浓又甜！"
+          }
+        },
+        {
+          "id": "ca-phe-muoi", "vi_name": "Cà phê muối", "price": 35000,
+          "contains": ["dairy"],
+          "name": {"en": "Salted Cream Coffee", "ko": "소금 커피", "zh": "咸奶盖咖啡"},
+          "desc": {
+            "en": "Iced coffee topped with lightly salted milk foam — sweet, salty and smooth.",
+            "vi": "Cà phê với lớp kem muối béo nhẹ.",
+            "ko": "아이스커피 위에 살짝 짭짤한 밀크폼을 올렸습니다. 달콤짭짤하고 부드러워요.",
+            "zh": "冰咖啡上覆一层微咸奶盖，甜咸顺滑。"
+          }
+        },
+        {
+          "id": "nuoc-mia", "vi_name": "Nước mía tắc", "price": 20000, "veg": true,
+          "contains": [],
+          "name": {"en": "Fresh Sugarcane Juice", "ko": "사탕수수 주스", "zh": "鲜榨甘蔗汁"},
+          "desc": {
+            "en": "Pressed to order, with a squeeze of kumquat.",
+            "vi": "Nước mía ép tại chỗ, thêm tắc.",
+            "ko": "주문 즉시 착즙하고 금귤을 살짝 짜 넣었습니다.",
+            "zh": "现点现榨，加一点金桔汁。"
+          }
+        },
+        {
+          "id": "sinh-to-bo", "vi_name": "Sinh tố bơ", "price": 40000, "veg": true,
+          "contains": ["dairy"],
+          "name": {"en": "Avocado Smoothie", "ko": "아보카도 스무디", "zh": "牛油果奶昔"},
+          "desc": {
+            "en": "Creamy blended avocado with condensed milk — a Vietnamese favourite, more dessert than drink.",
+            "vi": "Sinh tố bơ sữa đặc.",
+            "ko": "아보카도에 연유를 넣어 부드럽게 갈았습니다. 음료라기보다 디저트에 가까운 베트남 인기 메뉴.",
+            "zh": "牛油果加炼乳打成的浓滑奶昔，越南人的最爱，更像甜品。"
+          }
+        },
+        {
+          "id": "tra-da", "vi_name": "Trà đá", "price": 5000, "veg": true,
+          "contains": [],
+          "name": {"en": "Iced Tea (unsweetened)", "ko": "짜다 (무가당 아이스티)", "zh": "越南冰茶（无糖）"},
+          "desc": {
+            "en": "Light iced green tea — the everyday table drink in Vietnam.",
+            "vi": "Trà đá.",
+            "ko": "가볍게 우린 아이스 녹차. 베트남 식탁의 기본 음료입니다.",
+            "zh": "清淡的冰绿茶，越南餐桌上的日常饮品。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "dessert",
+      "name": {"en": "Dessert", "vi": "Tráng miệng", "ko": "디저트", "zh": "甜品"},
+      "items": [
+        {
+          "id": "che-ba-mau", "vi_name": "Chè ba màu", "price": 30000, "veg": true,
+          "contains": [],
+          "name": {"en": "Three-Colour Sweet Dessert", "ko": "쩨바마우 (삼색 디저트)", "zh": "三色甜品"},
+          "desc": {
+            "en": "Layers of sweet red beans, mung bean paste and green pandan jelly, topped with coconut milk and shaved ice.",
+            "vi": "Chè đậu đỏ, đậu xanh, thạch lá dứa, nước cốt dừa, đá bào.",
+            "ko": "달콤한 팥, 녹두 앙금, 초록색 판단 젤리를 층층이 쌓고 코코넛 밀크와 간 얼음을 올렸습니다.",
+            "zh": "红豆、绿豆沙和班兰绿色果冻层层叠放，淋上椰奶，加刨冰。"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "_note": "Copy to config.local.json and fill in WITH the account holder. Never publish config.local.json.",
+  "bank_bin": "FILL_ME (e.g. 970436 = Vietcombank, 970422 = MB, 970407 = Techcombank)",
+  "account_number": "FILL_ME",
+  "account_name": "FILL_ME (as shown in the bank app, no diacritics)"
+}

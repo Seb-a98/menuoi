@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en" class="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saigon Demo Kitchen — Menu</title>
+<meta name="description" content="Saigon favourites, explained — a Menu Ơi sample menu">
+<meta name="theme-color" content="#C8402A">
+<style>
+:root{--chili:#C8402A;--herb:#2F7D4F;--rice:#FFF8EE;--ink:#1F1A17;--muted:#6B625C;--line:#EADFD2;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR","Noto Sans SC",sans-serif;background:var(--rice);color:var(--ink);line-height:1.45}
+[class^="l-"],[class*=" l-"]{display:none}
+html.en .l-en{display:inline}
+html.vi .l-vi{display:inline}
+html.ko .l-ko{display:inline}
+html.zh .l-zh{display:inline}
+html.vi .not-vi{display:none}
+.demo-banner{background:#3A2F28;color:#FFE9C7;text-align:center;font-size:.8rem;padding:.4rem;letter-spacing:.02em}
+header{padding:1.1rem 1rem .6rem;max-width:720px;margin:auto}
+.brandline{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}
+h1{font-size:1.5rem;margin:0}
+.sub{color:var(--muted);margin:.2rem 0 0;font-size:.9rem}
+.langs{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:flex-end}
+.lang{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.35rem .7rem;font:inherit;font-size:.85rem;cursor:pointer}
+.lang[aria-pressed="true"]{background:var(--chili);color:#fff;border-color:var(--chili)}
+nav{position:sticky;top:0;background:rgba(255,248,238,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);z-index:5}
+nav .inner{max-width:720px;margin:auto;display:flex;gap:.4rem;overflow-x:auto;padding:.55rem 1rem;scrollbar-width:none}
+nav .inner::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);padding:.3rem .75rem;border-radius:999px;font-size:.9rem}
+main{max-width:720px;margin:auto;padding:0 1rem 7rem}
+h2{font-size:1.1rem;margin:1.4rem 0 .6rem;color:var(--chili)}
+section{scroll-margin-top:3.5rem}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.85rem;margin-bottom:.65rem;display:flex;gap:.75rem;justify-content:space-between}
+.dish h3{font-size:1.02rem;margin:0}
+.vi-name{margin:.1rem 0 0;color:var(--muted);font-size:.88rem;font-style:italic}
+.desc{margin:.35rem 0 .4rem;font-size:.92rem}
+.badges{display:flex;flex-wrap:wrap;gap:.3rem}
+.badge{font-size:.75rem;border-radius:6px;padding:.1rem .45rem;background:#F4EDE4}
+.badge.pop{background:#FFF0C2} .badge.hot{background:#FDE2DC} .badge.veg{background:#DDF1E3;color:#1D5A36}
+.contains{font-size:.8rem;color:var(--muted);margin:.4rem 0 0}
+.dish-side{text-align:right;min-width:5.6rem;display:flex;flex-direction:column;align-items:flex-end}
+.price{font-weight:700;margin:0} .usd{margin:0;color:var(--muted);font-size:.8rem}
+.add{margin-top:auto;border:0;background:var(--herb);color:#fff;border-radius:10px;padding:.45rem .7rem;font:inherit;font-size:.85rem;cursor:pointer}
+.add.added{background:#1D5A36}
+footer{color:var(--muted);font-size:.8rem;text-align:center;padding:1rem;max-width:720px;margin:auto}
+footer a{color:inherit}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:.7rem 1rem calc(.7rem + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--rice) 30%);display:none;z-index:9}
+.bar.show{display:block}
+.bar button{width:100%;max-width:688px;display:block;margin:auto;border:0;border-radius:14px;background:var(--chili);color:#fff;font:inherit;font-weight:700;padding:.9rem;font-size:1rem;cursor:pointer;box-shadow:0 6px 20px rgba(200,64,42,.3)}
+.sheet{position:fixed;inset:0;background:var(--rice);z-index:20;overflow:auto;display:none}
+.sheet.open{display:block}
+.sheet .inner{max-width:720px;margin:auto;padding:1rem 1rem 3rem}
+.staff{background:#fff;border:2px solid var(--ink);border-radius:16px;padding:1rem;margin:.6rem 0}
+.staff h2{color:var(--ink);margin:0 0 .2rem;font-size:1.3rem}
+.staff .hint{color:var(--muted);margin:0 0 .6rem;font-size:.85rem}
+.line{display:flex;align-items:center;gap:.5rem;padding:.55rem 0;border-bottom:1px dashed var(--line)}
+.line .q{font-size:1.5rem;font-weight:800;min-width:2.6rem}
+.line .n{flex:1} .line .n b{font-size:1.25rem;display:block} .line .n small{color:var(--muted)}
+.qty{display:flex;gap:.25rem} .qty button{width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:1.1rem;cursor:pointer}
+.req{display:block;padding:.4rem 0;font-size:1rem} .req-vi{font-weight:700}
+.chosen-req{font-size:1.2rem;font-weight:700;margin:.6rem 0 0}
+.total{text-align:right;font-weight:700;margin:.8rem 0 0}
+.row{display:flex;gap:.5rem;margin-top:1rem}
+.row button{flex:1;padding:.8rem;border-radius:12px;font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff}
+.row .primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.muted{color:var(--muted)}
+@media print{nav,.bar,.lang,.add{display:none!important}}
+</style>
+</head>
+<body>
+<div class="demo-banner"><span class="l-en" lang="en">DEMO — fictional restaurant, for illustration only</span><span class="l-vi" lang="vi">BẢN DEMO — quán ăn giả định, chỉ để minh họa</span><span class="l-ko" lang="ko">데모 — 설명을 위한 가상의 식당입니다</span><span class="l-zh" lang="zh">演示 — 虚构餐厅，仅作示例</span></div>
+<header>
+  <div class="brandline">
+    <div>
+      <h1><span class="l-en" lang="en">Saigon Demo Kitchen</span><span class="l-vi" lang="vi">Bếp Mẫu Sài Gòn</span><span class="l-ko" lang="ko">사이공 데모 키친</span><span class="l-zh" lang="zh">西贡示范厨房</span></h1>
+      <p class="sub"><span class="l-en" lang="en">Saigon favourites, explained — a Menu Ơi sample menu</span><span class="l-vi" lang="vi">Món Sài Gòn quen thuộc — thực đơn mẫu của Menu Ơi</span><span class="l-ko" lang="ko">사이공 대표 음식을 쉽게 설명한 Menu Ơi 샘플 메뉴</span><span class="l-zh" lang="zh">西贡经典美食，一看就懂 — Menu Ơi 示例菜单</span></p>
+      <p class="sub">Quận 1, TP.HCM (giả định / fictional) · 07:00–22:00</p>
+    </div>
+    <div class="langs" role="group" aria-label="Language"><button type="button" class="lang" data-lang="en" aria-pressed="true">EN</button><button type="button" class="lang" data-lang="vi" aria-pressed="false">VI</button><button type="button" class="lang" data-lang="ko" aria-pressed="false">한국어</button><button type="button" class="lang" data-lang="zh" aria-pressed="false">中文</button></div>
+  </div>
+</header>
+<nav><div class="inner"><a href="#cat-mains"><span class="l-en" lang="en">Mains</span><span class="l-vi" lang="vi">Món chính</span><span class="l-ko" lang="ko">메인 요리</span><span class="l-zh" lang="zh">主食</span></a><a href="#cat-starters"><span class="l-en" lang="en">Starters &amp; sides</span><span class="l-vi" lang="vi">Khai vị &amp; món phụ</span><span class="l-ko" lang="ko">전채·사이드</span><span class="l-zh" lang="zh">小吃与配菜</span></a><a href="#cat-drinks"><span class="l-en" lang="en">Drinks</span><span class="l-vi" lang="vi">Đồ uống</span><span class="l-ko" lang="ko">음료</span><span class="l-zh" lang="zh">饮品</span></a><a href="#cat-dessert"><span class="l-en" lang="en">Dessert</span><span class="l-vi" lang="vi">Tráng miệng</span><span class="l-ko" lang="ko">디저트</span><span class="l-zh" lang="zh">甜品</span></a></div></nav>
+<main>
+<section id="cat-mains"><h2><span class="l-en" lang="en">Mains</span><span class="l-vi" lang="vi">Món chính</span><span class="l-ko" lang="ko">메인 요리</span><span class="l-zh" lang="zh">主食</span></h2>
+<article class="dish" id="com-tam">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Broken Rice with Grilled Pork Chop</span><span class="l-vi" lang="vi">Cơm tấm sườn bì chả</span><span class="l-ko" lang="ko">껌땀 (돼지갈비 덮밥)</span><span class="l-zh" lang="zh">碎米饭配烤猪排</span></h3>
+    <p class="vi-name not-vi" lang="vi">Cơm tấm sườn bì chả</p>
+    <p class="desc"><span class="l-en" lang="en">Saigon&#x27;s signature dish: fragrant broken rice, a lemongrass-grilled pork chop, shredded pork skin and a steamed egg-and-pork cake. Served with sweet fish-sauce dressing and pickles.</span><span class="l-vi" lang="vi">Cơm tấm, sườn nướng, bì, chả trứng, mỡ hành, nước mắm chua ngọt, đồ chua.</span><span class="l-ko" lang="ko">사이공 대표 음식. 향긋한 싸라기 쌀밥에 레몬그라스로 구운 돼지갈비, 채 썬 돼지껍질, 달걀·돼지고기 찜을 곁들이고 달콤한 피시소스 드레싱과 절임 채소가 함께 나옵니다.</span><span class="l-zh" lang="zh">西贡招牌美食：香软碎米饭、香茅烤猪排、猪皮丝和蒸蛋肉饼，配甜鱼露酱汁和腌菜。</span></p>
+    <div class="badges"><span class="badge pop">★ <span class="l-en" lang="en">Popular</span><span class="l-vi" lang="vi">Nên thử</span><span class="l-ko" lang="ko">인기</span><span class="l-zh" lang="zh">招牌</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">pork, egg, fish sauce</span><span class="l-vi" lang="vi">thịt heo, trứng, nước mắm</span><span class="l-ko" lang="ko">돼지고기, 달걀, 피시소스</span><span class="l-zh" lang="zh">猪肉, 鸡蛋, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">60.000₫</p>
+    <p class="usd not-vi">≈ $2.31</p>
+    <button class="add" type="button" data-id="com-tam">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="pho-bo">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Beef Pho (rice noodle soup)</span><span class="l-vi" lang="vi">Phở bò tái chín</span><span class="l-ko" lang="ko">퍼보 (소고기 쌀국수)</span><span class="l-zh" lang="zh">越南牛肉河粉</span></h3>
+    <p class="vi-name not-vi" lang="vi">Phở bò tái chín</p>
+    <p class="desc"><span class="l-en" lang="en">Slow-simmered beef bone broth with flat rice noodles, rare and well-done beef. Herbs, bean sprouts, lime and chili come on the side — add as you like.</span><span class="l-vi" lang="vi">Nước dùng xương bò hầm lâu, bánh phở, bò tái và chín, kèm rau thơm, giá, chanh, ớt.</span><span class="l-ko" lang="ko">오랜 시간 우려낸 소뼈 육수에 납작한 쌀국수, 살짝 익힌 소고기와 완전히 익힌 소고기를 올렸습니다. 허브, 숙주, 라임, 고추는 따로 나와 취향껏 넣어 드세요.</span><span class="l-zh" lang="zh">慢火熬制的牛骨汤，配扁米粉、生牛肉片和熟牛肉片。香草、豆芽、青柠和辣椒另上，按口味添加。</span></p>
+    <div class="badges"><span class="badge pop">★ <span class="l-en" lang="en">Popular</span><span class="l-vi" lang="vi">Nên thử</span><span class="l-ko" lang="ko">인기</span><span class="l-zh" lang="zh">招牌</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">beef, fish sauce</span><span class="l-vi" lang="vi">thịt bò, nước mắm</span><span class="l-ko" lang="ko">소고기, 피시소스</span><span class="l-zh" lang="zh">牛肉, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">65.000₫</p>
+    <p class="usd not-vi">≈ $2.50</p>
+    <button class="add" type="button" data-id="pho-bo">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="bun-bo-hue">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Spicy Huế-style Beef Noodle Soup</span><span class="l-vi" lang="vi">Bún bò Huế</span><span class="l-ko" lang="ko">분보후에 (후에식 매운 소고기 쌀국수)</span><span class="l-zh" lang="zh">顺化牛肉米粉</span></h3>
+    <p class="vi-name not-vi" lang="vi">Bún bò Huế</p>
+    <p class="desc"><span class="l-en" lang="en">Lemongrass-and-chili beef broth with thick round rice noodles, beef shank and pork. Bold, fragrant and spicy.</span><span class="l-vi" lang="vi">Nước dùng sả ớt đậm đà, bún sợi to, bắp bò, giò heo.</span><span class="l-ko" lang="ko">레몬그라스와 고추로 맛을 낸 소고기 육수에 굵은 쌀국수, 소 정강이살, 돼지고기를 넣었습니다. 진하고 매콤해요.</span><span class="l-zh" lang="zh">香茅辣椒牛骨汤配粗圆米粉、牛腱和猪肉，味道浓郁香辣。</span></p>
+    <div class="badges"><span class="badge hot" title="spice level 2/3">🌶🌶 <span class="l-en" lang="en">Spicy</span><span class="l-vi" lang="vi">Cay</span><span class="l-ko" lang="ko">매운맛</span><span class="l-zh" lang="zh">辣</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">beef, pork, shellfish/shrimp, fish sauce</span><span class="l-vi" lang="vi">thịt bò, thịt heo, tôm, cua, nước mắm</span><span class="l-ko" lang="ko">소고기, 돼지고기, 갑각류(새우), 피시소스</span><span class="l-zh" lang="zh">牛肉, 猪肉, 虾蟹类, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">65.000₫</p>
+    <p class="usd not-vi">≈ $2.50</p>
+    <button class="add" type="button" data-id="bun-bo-hue">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="bun-thit-nuong">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Grilled Pork &amp; Spring Roll Noodle Bowl</span><span class="l-vi" lang="vi">Bún thịt nướng chả giò</span><span class="l-ko" lang="ko">분팃느엉 (숯불 돼지고기 비빔 쌀국수)</span><span class="l-zh" lang="zh">烤肉春卷米线</span></h3>
+    <p class="vi-name not-vi" lang="vi">Bún thịt nướng chả giò</p>
+    <p class="desc"><span class="l-en" lang="en">Cool rice vermicelli topped with charcoal-grilled pork, a crispy spring roll, herbs, pickles and crushed peanuts. Pour the fish-sauce dressing over and mix.</span><span class="l-vi" lang="vi">Bún, thịt nướng than, chả giò, rau thơm, đồ chua, đậu phộng, nước mắm.</span><span class="l-ko" lang="ko">차가운 쌀국수 위에 숯불에 구운 돼지고기, 바삭한 스프링롤, 허브, 절임 채소, 다진 땅콩을 올렸습니다. 피시소스 드레싱을 부어 비벼 드세요.</span><span class="l-zh" lang="zh">凉米线配炭烤猪肉、炸春卷、香草、腌菜和花生碎。淋上鱼露汁拌匀食用。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">pork, shellfish/shrimp, peanuts, fish sauce</span><span class="l-vi" lang="vi">thịt heo, tôm, cua, đậu phộng, nước mắm</span><span class="l-ko" lang="ko">돼지고기, 갑각류(새우), 땅콩, 피시소스</span><span class="l-zh" lang="zh">猪肉, 虾蟹类, 花生, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">60.000₫</p>
+    <p class="usd not-vi">≈ $2.31</p>
+    <button class="add" type="button" data-id="bun-thit-nuong">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="hu-tieu">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Phnom Penh-style Noodle Soup</span><span class="l-vi" lang="vi">Hủ tiếu Nam Vang</span><span class="l-ko" lang="ko">후띠우 남방 (프놈펜식 쌀국수)</span><span class="l-zh" lang="zh">金边粿条</span></h3>
+    <p class="vi-name not-vi" lang="vi">Hủ tiếu Nam Vang</p>
+    <p class="desc"><span class="l-en" lang="en">Clear, slightly sweet pork broth with chewy rice noodles, shrimp, sliced pork, quail egg and fried garlic. Ask for “khô” (dry) to get the soup on the side.</span><span class="l-vi" lang="vi">Hủ tiếu nước hoặc khô, tôm, thịt, trứng cút, tỏi phi.</span><span class="l-ko" lang="ko">맑고 은은하게 단맛이 나는 돼지뼈 육수에 쫄깃한 쌀국수, 새우, 돼지고기, 메추리알, 튀긴 마늘을 넣었습니다. ‘코(khô)’로 주문하면 국물이 따로 나옵니다.</span><span class="l-zh" lang="zh">清甜猪骨汤配有嚼劲的粿条、虾、猪肉片、鹌鹑蛋和炸蒜。点“khô”（干拌）则汤另上。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">pork, shellfish/shrimp, egg, fish sauce</span><span class="l-vi" lang="vi">thịt heo, tôm, cua, trứng, nước mắm</span><span class="l-ko" lang="ko">돼지고기, 갑각류(새우), 달걀, 피시소스</span><span class="l-zh" lang="zh">猪肉, 虾蟹类, 鸡蛋, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">60.000₫</p>
+    <p class="usd not-vi">≈ $2.31</p>
+    <button class="add" type="button" data-id="hu-tieu">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="banh-mi">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Bánh Mì (Vietnamese baguette sandwich)</span><span class="l-vi" lang="vi">Bánh mì thịt</span><span class="l-ko" lang="ko">반미 (베트남식 바게트 샌드위치)</span><span class="l-zh" lang="zh">越南法棍三明治</span></h3>
+    <p class="vi-name not-vi" lang="vi">Bánh mì thịt</p>
+    <p class="desc"><span class="l-en" lang="en">Crackly baguette with pâté, cold cuts, pickled carrot and daikon, cucumber, cilantro and a little chili.</span><span class="l-vi" lang="vi">Bánh mì pate, chả lụa, thịt nguội, đồ chua, dưa leo, ngò, ớt.</span><span class="l-ko" lang="ko">바삭한 바게트에 파테, 햄, 당근·무 절임, 오이, 고수, 약간의 고추를 넣었습니다.</span><span class="l-zh" lang="zh">酥脆法棍夹肝酱、冷切肉、腌胡萝卜和白萝卜、黄瓜、香菜和少许辣椒。</span></p>
+    <div class="badges"><span class="badge hot" title="spice level 1/3">🌶 <span class="l-en" lang="en">Spicy</span><span class="l-vi" lang="vi">Cay</span><span class="l-ko" lang="ko">매운맛</span><span class="l-zh" lang="zh">辣</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">pork, wheat (gluten), egg</span><span class="l-vi" lang="vi">thịt heo, lúa mì, trứng</span><span class="l-ko" lang="ko">돼지고기, 밀(글루텐), 달걀</span><span class="l-zh" lang="zh">猪肉, 小麦（麸质）, 鸡蛋</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">35.000₫</p>
+    <p class="usd not-vi">≈ $1.35</p>
+    <button class="add" type="button" data-id="banh-mi">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="dau-hu">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Tofu in Tomato Sauce</span><span class="l-vi" lang="vi">Đậu hũ sốt cà chua (chay)</span><span class="l-ko" lang="ko">토마토소스 두부조림</span><span class="l-zh" lang="zh">番茄烧豆腐</span></h3>
+    <p class="vi-name not-vi" lang="vi">Đậu hũ sốt cà chua (chay)</p>
+    <p class="desc"><span class="l-en" lang="en">Fried tofu simmered in a light tomato and scallion sauce. Made without meat or fish sauce.</span><span class="l-vi" lang="vi">Đậu hũ chiên sốt cà chua, không thịt, không nước mắm.</span><span class="l-ko" lang="ko">튀긴 두부를 토마토와 파 소스에 조렸습니다. 고기와 피시소스를 넣지 않았습니다.</span><span class="l-zh" lang="zh">炸豆腐用番茄葱花酱汁焖煮，不含肉和鱼露。</span></p>
+    <div class="badges"><span class="badge veg">🌱 <span class="l-en" lang="en">Vegetarian</span><span class="l-vi" lang="vi">Món chay</span><span class="l-ko" lang="ko">채식</span><span class="l-zh" lang="zh">素食</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">soy</span><span class="l-vi" lang="vi">đậu nành</span><span class="l-ko" lang="ko">대두</span><span class="l-zh" lang="zh">大豆</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">50.000₫</p>
+    <p class="usd not-vi">≈ $1.92</p>
+    <button class="add" type="button" data-id="dau-hu">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article></section><section id="cat-starters"><h2><span class="l-en" lang="en">Starters &amp; sides</span><span class="l-vi" lang="vi">Khai vị &amp; món phụ</span><span class="l-ko" lang="ko">전채·사이드</span><span class="l-zh" lang="zh">小吃与配菜</span></h2>
+<article class="dish" id="banh-xeo">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Sizzling Crispy Pancake</span><span class="l-vi" lang="vi">Bánh xèo</span><span class="l-ko" lang="ko">반쎄오 (바삭한 베트남 부침개)</span><span class="l-zh" lang="zh">越南煎饼</span></h3>
+    <p class="vi-name not-vi" lang="vi">Bánh xèo</p>
+    <p class="desc"><span class="l-en" lang="en">A large, crispy rice-flour and turmeric crêpe filled with shrimp, pork and bean sprouts. Wrap pieces in lettuce and herbs, then dip in fish sauce. Good for sharing.</span><span class="l-vi" lang="vi">Bánh xèo giòn nhân tôm, thịt, giá; ăn kèm rau sống và nước mắm.</span><span class="l-ko" lang="ko">쌀가루와 강황으로 만든 바삭한 대형 크레페에 새우, 돼지고기, 숙주를 넣었습니다. 상추와 허브에 싸서 피시소스에 찍어 드세요. 나눠 먹기 좋아요.</span><span class="l-zh" lang="zh">用米粉和姜黄煎成的香脆大薄饼，内馅有虾、猪肉和豆芽。用生菜和香草包着蘸鱼露吃，适合分享。</span></p>
+    <div class="badges"><span class="badge pop">★ <span class="l-en" lang="en">Popular</span><span class="l-vi" lang="vi">Nên thử</span><span class="l-ko" lang="ko">인기</span><span class="l-zh" lang="zh">招牌</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">shellfish/shrimp, pork, fish sauce</span><span class="l-vi" lang="vi">tôm, cua, thịt heo, nước mắm</span><span class="l-ko" lang="ko">갑각류(새우), 돼지고기, 피시소스</span><span class="l-zh" lang="zh">虾蟹类, 猪肉, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">75.000₫</p>
+    <p class="usd not-vi">≈ $2.88</p>
+    <button class="add" type="button" data-id="banh-xeo">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="goi-cuon">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Fresh Summer Rolls (2 pcs)</span><span class="l-vi" lang="vi">Gỏi cuốn (2 cuốn)</span><span class="l-ko" lang="ko">고이꾸온 (생 스프링롤, 2개)</span><span class="l-zh" lang="zh">越南鲜春卷（2条）</span></h3>
+    <p class="vi-name not-vi" lang="vi">Gỏi cuốn (2 cuốn)</p>
+    <p class="desc"><span class="l-en" lang="en">Soft rice-paper rolls with shrimp, pork, vermicelli and fresh herbs — not fried. Dip in peanut-hoisin sauce.</span><span class="l-vi" lang="vi">Gỏi cuốn tôm thịt, bún, rau sống, chấm tương đậu phộng.</span><span class="l-ko" lang="ko">새우, 돼지고기, 쌀국수, 신선한 허브를 부드러운 라이스페이퍼로 말았습니다. 튀기지 않았어요. 땅콩 호이신 소스에 찍어 드세요.</span><span class="l-zh" lang="zh">软米纸包着虾、猪肉、米线和新鲜香草，不是油炸的。蘸花生海鲜酱吃。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">shellfish/shrimp, pork, peanuts, soy</span><span class="l-vi" lang="vi">tôm, cua, thịt heo, đậu phộng, đậu nành</span><span class="l-ko" lang="ko">갑각류(새우), 돼지고기, 땅콩, 대두</span><span class="l-zh" lang="zh">虾蟹类, 猪肉, 花生, 大豆</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">40.000₫</p>
+    <p class="usd not-vi">≈ $1.54</p>
+    <button class="add" type="button" data-id="goi-cuon">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="cha-gio">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Crispy Fried Spring Rolls (4 pcs)</span><span class="l-vi" lang="vi">Chả giò (4 cuốn)</span><span class="l-ko" lang="ko">짜조 (튀김 스프링롤, 4개)</span><span class="l-zh" lang="zh">炸春卷（4条）</span></h3>
+    <p class="vi-name not-vi" lang="vi">Chả giò (4 cuốn)</p>
+    <p class="desc"><span class="l-en" lang="en">Golden fried rolls filled with minced pork, shrimp, taro and glass noodles. Wrap in lettuce and dip in sweet fish sauce.</span><span class="l-vi" lang="vi">Chả giò nhân thịt, tôm, khoai môn, miến; chấm nước mắm.</span><span class="l-ko" lang="ko">다진 돼지고기, 새우, 토란, 당면을 넣어 노릇하게 튀겼습니다. 상추에 싸서 달콤한 피시소스에 찍어 드세요.</span><span class="l-zh" lang="zh">金黄酥脆，内馅为猪肉末、虾、芋头和粉丝。用生菜包着蘸甜鱼露吃。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">pork, shellfish/shrimp, egg, fish sauce</span><span class="l-vi" lang="vi">thịt heo, tôm, cua, trứng, nước mắm</span><span class="l-ko" lang="ko">돼지고기, 갑각류(새우), 달걀, 피시소스</span><span class="l-zh" lang="zh">猪肉, 虾蟹类, 鸡蛋, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">45.000₫</p>
+    <p class="usd not-vi">≈ $1.73</p>
+    <button class="add" type="button" data-id="cha-gio">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="bo-la-lot">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Beef Grilled in Betel Leaves</span><span class="l-vi" lang="vi">Bò lá lốt</span><span class="l-ko" lang="ko">보라롯 (라롯잎 소고기 구이)</span><span class="l-zh" lang="zh">假蒟叶烤牛肉卷</span></h3>
+    <p class="vi-name not-vi" lang="vi">Bò lá lốt</p>
+    <p class="desc"><span class="l-en" lang="en">Seasoned minced beef wrapped in wild betel leaves and grilled — smoky and peppery. Topped with scallion oil and peanuts; eat with rice noodles and herbs.</span><span class="l-vi" lang="vi">Bò cuốn lá lốt nướng, mỡ hành, đậu phộng, ăn kèm bún và rau.</span><span class="l-ko" lang="ko">양념한 다진 소고기를 라롯잎에 싸서 구웠습니다. 은은한 훈연향과 후추향이 나요. 파기름과 땅콩을 올려 쌀국수, 허브와 함께 드세요.</span><span class="l-zh" lang="zh">调味牛肉末用假蒟叶包裹后烤制，带有烟熏和胡椒香气。撒葱油和花生，配米线和香草吃。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">beef, peanuts, fish sauce</span><span class="l-vi" lang="vi">thịt bò, đậu phộng, nước mắm</span><span class="l-ko" lang="ko">소고기, 땅콩, 피시소스</span><span class="l-zh" lang="zh">牛肉, 花生, 鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">70.000₫</p>
+    <p class="usd not-vi">≈ $2.69</p>
+    <button class="add" type="button" data-id="bo-la-lot">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="rau-muong">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Stir-fried Morning Glory with Garlic</span><span class="l-vi" lang="vi">Rau muống xào tỏi</span><span class="l-ko" lang="ko">모닝글로리 마늘볶음</span><span class="l-zh" lang="zh">蒜蓉炒空心菜</span></h3>
+    <p class="vi-name not-vi" lang="vi">Rau muống xào tỏi</p>
+    <p class="desc"><span class="l-en" lang="en">Crunchy water spinach wok-fried with plenty of garlic. The classic green side to share.</span><span class="l-vi" lang="vi">Rau muống xào tỏi giòn.</span><span class="l-ko" lang="ko">아삭한 공심채를 마늘과 함께 센 불에 볶았습니다. 함께 나눠 먹기 좋은 대표 채소 요리.</span><span class="l-zh" lang="zh">爽脆空心菜加大量蒜蓉大火快炒，经典的分享配菜。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">fish sauce</span><span class="l-vi" lang="vi">nước mắm</span><span class="l-ko" lang="ko">피시소스</span><span class="l-zh" lang="zh">鱼露</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">45.000₫</p>
+    <p class="usd not-vi">≈ $1.73</p>
+    <button class="add" type="button" data-id="rau-muong">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article></section><section id="cat-drinks"><h2><span class="l-en" lang="en">Drinks</span><span class="l-vi" lang="vi">Đồ uống</span><span class="l-ko" lang="ko">음료</span><span class="l-zh" lang="zh">饮品</span></h2>
+<article class="dish" id="ca-phe-sua-da">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Iced Coffee with Condensed Milk</span><span class="l-vi" lang="vi">Cà phê sữa đá</span><span class="l-ko" lang="ko">카페 쓰어 다 (연유 아이스커피)</span><span class="l-zh" lang="zh">越南冰炼乳咖啡</span></h3>
+    <p class="vi-name not-vi" lang="vi">Cà phê sữa đá</p>
+    <p class="desc"><span class="l-en" lang="en">Strong Vietnamese drip coffee over ice with sweetened condensed milk. Strong and sweet!</span><span class="l-vi" lang="vi">Cà phê phin, sữa đặc, đá.</span><span class="l-ko" lang="ko">진한 베트남식 드립 커피에 연유와 얼음을 넣었습니다. 진하고 달아요!</span><span class="l-zh" lang="zh">浓郁的越南滴漏咖啡加炼乳和冰块，又浓又甜！</span></p>
+    <div class="badges"><span class="badge pop">★ <span class="l-en" lang="en">Popular</span><span class="l-vi" lang="vi">Nên thử</span><span class="l-ko" lang="ko">인기</span><span class="l-zh" lang="zh">招牌</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">milk</span><span class="l-vi" lang="vi">sữa</span><span class="l-ko" lang="ko">우유</span><span class="l-zh" lang="zh">奶</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">30.000₫</p>
+    <p class="usd not-vi">≈ $1.15</p>
+    <button class="add" type="button" data-id="ca-phe-sua-da">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="ca-phe-muoi">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Salted Cream Coffee</span><span class="l-vi" lang="vi">Cà phê muối</span><span class="l-ko" lang="ko">소금 커피</span><span class="l-zh" lang="zh">咸奶盖咖啡</span></h3>
+    <p class="vi-name not-vi" lang="vi">Cà phê muối</p>
+    <p class="desc"><span class="l-en" lang="en">Iced coffee topped with lightly salted milk foam — sweet, salty and smooth.</span><span class="l-vi" lang="vi">Cà phê với lớp kem muối béo nhẹ.</span><span class="l-ko" lang="ko">아이스커피 위에 살짝 짭짤한 밀크폼을 올렸습니다. 달콤짭짤하고 부드러워요.</span><span class="l-zh" lang="zh">冰咖啡上覆一层微咸奶盖，甜咸顺滑。</span></p>
+    <div class="badges"></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">milk</span><span class="l-vi" lang="vi">sữa</span><span class="l-ko" lang="ko">우유</span><span class="l-zh" lang="zh">奶</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">35.000₫</p>
+    <p class="usd not-vi">≈ $1.35</p>
+    <button class="add" type="button" data-id="ca-phe-muoi">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="nuoc-mia">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Fresh Sugarcane Juice</span><span class="l-vi" lang="vi">Nước mía tắc</span><span class="l-ko" lang="ko">사탕수수 주스</span><span class="l-zh" lang="zh">鲜榨甘蔗汁</span></h3>
+    <p class="vi-name not-vi" lang="vi">Nước mía tắc</p>
+    <p class="desc"><span class="l-en" lang="en">Pressed to order, with a squeeze of kumquat.</span><span class="l-vi" lang="vi">Nước mía ép tại chỗ, thêm tắc.</span><span class="l-ko" lang="ko">주문 즉시 착즙하고 금귤을 살짝 짜 넣었습니다.</span><span class="l-zh" lang="zh">现点现榨，加一点金桔汁。</span></p>
+    <div class="badges"><span class="badge veg">🌱 <span class="l-en" lang="en">Vegetarian</span><span class="l-vi" lang="vi">Món chay</span><span class="l-ko" lang="ko">채식</span><span class="l-zh" lang="zh">素食</span></span></div>
+    
+  </div>
+  <div class="dish-side">
+    <p class="price">20.000₫</p>
+    <p class="usd not-vi">≈ $0.77</p>
+    <button class="add" type="button" data-id="nuoc-mia">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="sinh-to-bo">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Avocado Smoothie</span><span class="l-vi" lang="vi">Sinh tố bơ</span><span class="l-ko" lang="ko">아보카도 스무디</span><span class="l-zh" lang="zh">牛油果奶昔</span></h3>
+    <p class="vi-name not-vi" lang="vi">Sinh tố bơ</p>
+    <p class="desc"><span class="l-en" lang="en">Creamy blended avocado with condensed milk — a Vietnamese favourite, more dessert than drink.</span><span class="l-vi" lang="vi">Sinh tố bơ sữa đặc.</span><span class="l-ko" lang="ko">아보카도에 연유를 넣어 부드럽게 갈았습니다. 음료라기보다 디저트에 가까운 베트남 인기 메뉴.</span><span class="l-zh" lang="zh">牛油果加炼乳打成的浓滑奶昔，越南人的最爱，更像甜品。</span></p>
+    <div class="badges"><span class="badge veg">🌱 <span class="l-en" lang="en">Vegetarian</span><span class="l-vi" lang="vi">Món chay</span><span class="l-ko" lang="ko">채식</span><span class="l-zh" lang="zh">素食</span></span></div>
+    <p class="contains"><b><span class="l-en" lang="en">Contains</span><span class="l-vi" lang="vi">Có chứa</span><span class="l-ko" lang="ko">포함</span><span class="l-zh" lang="zh">含有</span>:</b> <span class="l-en" lang="en">milk</span><span class="l-vi" lang="vi">sữa</span><span class="l-ko" lang="ko">우유</span><span class="l-zh" lang="zh">奶</span></p>
+  </div>
+  <div class="dish-side">
+    <p class="price">40.000₫</p>
+    <p class="usd not-vi">≈ $1.54</p>
+    <button class="add" type="button" data-id="sinh-to-bo">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article>
+<article class="dish" id="tra-da">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Iced Tea (unsweetened)</span><span class="l-vi" lang="vi">Trà đá</span><span class="l-ko" lang="ko">짜다 (무가당 아이스티)</span><span class="l-zh" lang="zh">越南冰茶（无糖）</span></h3>
+    <p class="vi-name not-vi" lang="vi">Trà đá</p>
+    <p class="desc"><span class="l-en" lang="en">Light iced green tea — the everyday table drink in Vietnam.</span><span class="l-vi" lang="vi">Trà đá.</span><span class="l-ko" lang="ko">가볍게 우린 아이스 녹차. 베트남 식탁의 기본 음료입니다.</span><span class="l-zh" lang="zh">清淡的冰绿茶，越南餐桌上的日常饮品。</span></p>
+    <div class="badges"><span class="badge veg">🌱 <span class="l-en" lang="en">Vegetarian</span><span class="l-vi" lang="vi">Món chay</span><span class="l-ko" lang="ko">채식</span><span class="l-zh" lang="zh">素食</span></span></div>
+    
+  </div>
+  <div class="dish-side">
+    <p class="price">5.000₫</p>
+    <p class="usd not-vi">≈ $0.19</p>
+    <button class="add" type="button" data-id="tra-da">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article></section><section id="cat-dessert"><h2><span class="l-en" lang="en">Dessert</span><span class="l-vi" lang="vi">Tráng miệng</span><span class="l-ko" lang="ko">디저트</span><span class="l-zh" lang="zh">甜品</span></h2>
+<article class="dish" id="che-ba-mau">
+  <div class="dish-main">
+    <h3><span class="l-en" lang="en">Three-Colour Sweet Dessert</span><span class="l-vi" lang="vi">Chè ba màu</span><span class="l-ko" lang="ko">쩨바마우 (삼색 디저트)</span><span class="l-zh" lang="zh">三色甜品</span></h3>
+    <p class="vi-name not-vi" lang="vi">Chè ba màu</p>
+    <p class="desc"><span class="l-en" lang="en">Layers of sweet red beans, mung bean paste and green pandan jelly, topped with coconut milk and shaved ice.</span><span class="l-vi" lang="vi">Chè đậu đỏ, đậu xanh, thạch lá dứa, nước cốt dừa, đá bào.</span><span class="l-ko" lang="ko">달콤한 팥, 녹두 앙금, 초록색 판단 젤리를 층층이 쌓고 코코넛 밀크와 간 얼음을 올렸습니다.</span><span class="l-zh" lang="zh">红豆、绿豆沙和班兰绿色果冻层层叠放，淋上椰奶，加刨冰。</span></p>
+    <div class="badges"><span class="badge veg">🌱 <span class="l-en" lang="en">Vegetarian</span><span class="l-vi" lang="vi">Món chay</span><span class="l-ko" lang="ko">채식</span><span class="l-zh" lang="zh">素食</span></span></div>
+    
+  </div>
+  <div class="dish-side">
+    <p class="price">30.000₫</p>
+    <p class="usd not-vi">≈ $1.15</p>
+    <button class="add" type="button" data-id="che-ba-mau">+ <span class="l-en" lang="en">Add</span><span class="l-vi" lang="vi">Thêm</span><span class="l-ko" lang="ko">담기</span><span class="l-zh" lang="zh">添加</span></button>
+  </div>
+</article></section>
+<p class="muted" style="font-size:.85rem;margin-top:1.2rem"><span class="l-en" lang="en">Prices in Vietnamese đồng (VND). USD amounts are approximate.</span><span class="l-vi" lang="vi">Giá tính bằng VNĐ.</span><span class="l-ko" lang="ko">가격은 베트남 동(VND) 기준이며 USD는 대략적인 금액입니다.</span><span class="l-zh" lang="zh">价格以越南盾（VND）计，美元金额仅供参考。</span> <span class="l-en" lang="en">Some translations are AI-assisted. Staff can confirm any detail.</span><span class="l-vi" lang="vi">Một số bản dịch có hỗ trợ của AI.</span><span class="l-ko" lang="ko">일부 번역은 AI의 도움을 받았습니다. 궁금한 점은 직원에게 확인해 주세요.</span><span class="l-zh" lang="zh">部分翻译由AI辅助完成，如有疑问请向服务员确认。</span></p>
+</main>
+<footer>Menu Ơi · https://seb-a98.github.io/menuoi/m/demo-saigon/</footer>
+
+<div class="bar" id="bar"><button type="button" id="open">🧾 <span class="l-en" lang="en">My order</span><span class="l-vi" lang="vi">Món đã chọn</span><span class="l-ko" lang="ko">내 주문</span><span class="l-zh" lang="zh">我的点单</span> (<span id="count">0</span>)</button></div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="inner">
+    <h2 id="sheet-title" style="color:var(--chili)"><span class="l-en" lang="en">Show this screen to the staff</span><span class="l-vi" lang="vi">Đưa màn hình này cho nhân viên</span><span class="l-ko" lang="ko">직원에게 이 화면을 보여주세요</span><span class="l-zh" lang="zh">请把这个画面给服务员看</span></h2>
+    <div class="staff">
+      <h2 lang="vi">Khách gọi món:</h2>
+      <p class="hint not-vi"><span class="l-en" lang="en">Order</span><span class="l-ko" lang="ko">주문</span><span class="l-zh" lang="zh">点单</span></p>
+      <div id="lines"></div>
+      <p class="chosen-req" id="chosen-req" lang="vi"></p>
+      <p class="total"><span><span class="l-en" lang="en">Estimated total</span><span class="l-vi" lang="vi">Tạm tính</span><span class="l-ko" lang="ko">예상 합계</span><span class="l-zh" lang="zh">预计合计</span>:</span> <span id="total">0₫</span></p>
+    </div>
+    <p class="muted" id="empty"><span class="l-en" lang="en">Tap “Add” on any dish to build a list you can show to the staff.</span><span class="l-vi" lang="vi">Bấm “Thêm” ở món bạn muốn để tạo danh sách gọi món.</span><span class="l-ko" lang="ko">메뉴의 ‘담기’를 눌러 직원에게 보여줄 주문 목록을 만드세요.</span><span class="l-zh" lang="zh">点击菜品上的“添加”，生成可以给服务员看的点单列表。</span></p>
+    <h3><span class="l-en" lang="en">Requests</span><span class="l-vi" lang="vi">Yêu cầu</span><span class="l-ko" lang="ko">요청 사항</span><span class="l-zh" lang="zh">特别要求</span></h3>
+    <div id="reqs"><label class="req"><input type="checkbox" data-vi="Không cay"> <span class="req-vi">Không cay</span><span class="not-vi"> · <span class="l-en" lang="en">No chili</span><span class="l-ko" lang="ko">안 맵게</span><span class="l-zh" lang="zh">不要辣</span></span></label><label class="req"><input type="checkbox" data-vi="Ít cay"> <span class="req-vi">Ít cay</span><span class="not-vi"> · <span class="l-en" lang="en">Less spicy</span><span class="l-ko" lang="ko">덜 맵게</span><span class="l-zh" lang="zh">少辣</span></span></label><label class="req"><input type="checkbox" data-vi="Không rau mùi (ngò)"> <span class="req-vi">Không rau mùi (ngò)</span><span class="not-vi"> · <span class="l-en" lang="en">No cilantro</span><span class="l-ko" lang="ko">고수 빼주세요</span><span class="l-zh" lang="zh">不要香菜</span></span></label><label class="req"><input type="checkbox" data-vi="Không đậu phộng – dị ứng"> <span class="req-vi">Không đậu phộng – dị ứng</span><span class="not-vi"> · <span class="l-en" lang="en">No peanuts – allergy</span><span class="l-ko" lang="ko">땅콩 빼주세요 (알레르기)</span><span class="l-zh" lang="zh">不要花生（过敏）</span></span></label><label class="req"><input type="checkbox" data-vi="Không đá"> <span class="req-vi">Không đá</span><span class="not-vi"> · <span class="l-en" lang="en">No ice</span><span class="l-ko" lang="ko">얼음 빼주세요</span><span class="l-zh" lang="zh">不加冰</span></span></label><label class="req"><input type="checkbox" data-vi="Ít đường"> <span class="req-vi">Ít đường</span><span class="not-vi"> · <span class="l-en" lang="en">Less sugar</span><span class="l-ko" lang="ko">설탕 적게</span><span class="l-zh" lang="zh">少糖</span></span></label></div>
+    <div class="row">
+      <button type="button" id="clear"><span class="l-en" lang="en">Clear</span><span class="l-vi" lang="vi">Xóa hết</span><span class="l-ko" lang="ko">비우기</span><span class="l-zh" lang="zh">清空</span></button>
+      <button type="button" class="primary" id="close"><span class="l-en" lang="en">Back to menu</span><span class="l-vi" lang="vi">Quay lại</span><span class="l-ko" lang="ko">메뉴로</span><span class="l-zh" lang="zh">返回菜单</span></button>
+    </div>
+  </div>
+</div>
+
+<script id="menu-data" type="application/json">{"slug": "demo-saigon", "rate": 26000, "items": {"com-tam": {"vi": "Cơm tấm sườn bì chả", "price": 60000, "name": {"en": "Broken Rice with Grilled Pork Chop", "vi": "Cơm tấm sườn bì chả", "ko": "껌땀 (돼지갈비 덮밥)", "zh": "碎米饭配烤猪排"}}, "pho-bo": {"vi": "Phở bò tái chín", "price": 65000, "name": {"en": "Beef Pho (rice noodle soup)", "vi": "Phở bò tái chín", "ko": "퍼보 (소고기 쌀국수)", "zh": "越南牛肉河粉"}}, "bun-bo-hue": {"vi": "Bún bò Huế", "price": 65000, "name": {"en": "Spicy Huế-style Beef Noodle Soup", "vi": "Bún bò Huế", "ko": "분보후에 (후에식 매운 소고기 쌀국수)", "zh": "顺化牛肉米粉"}}, "bun-thit-nuong": {"vi": "Bún thịt nướng chả giò", "price": 60000, "name": {"en": "Grilled Pork & Spring Roll Noodle Bowl", "vi": "Bún thịt nướng chả giò", "ko": "분팃느엉 (숯불 돼지고기 비빔 쌀국수)", "zh": "烤肉春卷米线"}}, "hu-tieu": {"vi": "Hủ tiếu Nam Vang", "price": 60000, "name": {"en": "Phnom Penh-style Noodle Soup", "vi": "Hủ tiếu Nam Vang", "ko": "후띠우 남방 (프놈펜식 쌀국수)", "zh": "金边粿条"}}, "banh-mi": {"vi": "Bánh mì thịt", "price": 35000, "name": {"en": "Bánh Mì (Vietnamese baguette sandwich)", "vi": "Bánh mì thịt", "ko": "반미 (베트남식 바게트 샌드위치)", "zh": "越南法棍三明治"}}, "dau-hu": {"vi": "Đậu hũ sốt cà chua (chay)", "price": 50000, "name": {"en": "Tofu in Tomato Sauce", "vi": "Đậu hũ sốt cà chua (chay)", "ko": "토마토소스 두부조림", "zh": "番茄烧豆腐"}}, "banh-xeo": {"vi": "Bánh xèo", "price": 75000, "name": {"en": "Sizzling Crispy Pancake", "vi": "Bánh xèo", "ko": "반쎄오 (바삭한 베트남 부침개)", "zh": "越南煎饼"}}, "goi-cuon": {"vi": "Gỏi cuốn (2 cuốn)", "price": 40000, "name": {"en": "Fresh Summer Rolls (2 pcs)", "vi": "Gỏi cuốn (2 cuốn)", "ko": "고이꾸온 (생 스프링롤, 2개)", "zh": "越南鲜春卷（2条）"}}, "cha-gio": {"vi": "Chả giò (4 cuốn)", "price": 45000, "name": {"en": "Crispy Fried Spring Rolls (4 pcs)", "vi": "Chả giò (4 cuốn)", "ko": "짜조 (튀김 스프링롤, 4개)", "zh": "炸春卷（4条）"}}, "bo-la-lot": {"vi": "Bò lá lốt", "price": 70000, "name": {"en": "Beef Grilled in Betel Leaves", "vi": "Bò lá lốt", "ko": "보라롯 (라롯잎 소고기 구이)", "zh": "假蒟叶烤牛肉卷"}}, "rau-muong": {"vi": "Rau muống xào tỏi", "price": 45000, "name": {"en": "Stir-fried Morning Glory with Garlic", "vi": "Rau muống xào tỏi", "ko": "모닝글로리 마늘볶음", "zh": "蒜蓉炒空心菜"}}, "ca-phe-sua-da": {"vi": "Cà phê sữa đá", "price": 30000, "name": {"en": "Iced Coffee with Condensed Milk", "vi": "Cà phê sữa đá", "ko": "카페 쓰어 다 (연유 아이스커피)", "zh": "越南冰炼乳咖啡"}}, "ca-phe-muoi": {"vi": "Cà phê muối", "price": 35000, "name": {"en": "Salted Cream Coffee", "vi": "Cà phê muối", "ko": "소금 커피", "zh": "咸奶盖咖啡"}}, "nuoc-mia": {"vi": "Nước mía tắc", "price": 20000, "name": {"en": "Fresh Sugarcane Juice", "vi": "Nước mía tắc", "ko": "사탕수수 주스", "zh": "鲜榨甘蔗汁"}}, "sinh-to-bo": {"vi": "Sinh tố bơ", "price": 40000, "name": {"en": "Avocado Smoothie", "vi": "Sinh tố bơ", "ko": "아보카도 스무디", "zh": "牛油果奶昔"}}, "tra-da": {"vi": "Trà đá", "price": 5000, "name": {"en": "Iced Tea (unsweetened)", "vi": "Trà đá", "ko": "짜다 (무가당 아이스티)", "zh": "越南冰茶（无糖）"}}, "che-ba-mau": {"vi": "Chè ba màu", "price": 30000, "name": {"en": "Three-Colour Sweet Dessert", "vi": "Chè ba màu", "ko": "쩨바마우 (삼색 디저트)", "zh": "三色甜品"}}}, "ui": {"add": {"en": "Add", "vi": "Thêm", "ko": "담기", "zh": "添加"}}}</script>
+<script>
+(function(){
+  var D = JSON.parse(document.getElementById('menu-data').textContent);
+  var root = document.documentElement, KEY = 'menuoi:' + D.slug;
+  var state = {lang: null, order: {}, req: []};
+  try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) {}
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (_) {} }
+  function fmt(n){ return n.toLocaleString('vi-VN') + '₫'; }
+  function setLang(lg){
+    root.className = lg; root.lang = lg; state.lang = lg; save();
+    document.querySelectorAll('.lang').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === lg)); });
+  }
+  if (!state.lang) {
+    var nav = (navigator.language || 'en').slice(0, 2);
+    state.lang = document.querySelector('.lang[data-lang="' + nav + '"]') ? nav : root.className;
+  }
+  setLang(state.lang);
+  document.querySelectorAll('.lang').forEach(function(b){ b.onclick = function(){ setLang(b.dataset.lang); render(); }; });
+
+  var sheet = document.getElementById('sheet');
+  function render(){
+    var lines = document.getElementById('lines'), html = '', count = 0, total = 0;
+    Object.keys(state.order).forEach(function(id){
+      var q = state.order[id], it = D.items[id]; if (!it || q < 1) return;
+      count += q; total += q * it.price;
+      var other = state.lang === 'vi' ? '' : '<small>' + (it.name[state.lang] || '') + '</small>';
+      html += '<div class="line"><span class="q">' + q + '×</span><span class="n"><b lang="vi">' + it.vi + '</b>' + other +
+        '</span><span class="qty"><button type="button" aria-label="−" data-d="-1" data-id="' + id + '">−</button>' +
+        '<button type="button" aria-label="+" data-d="1" data-id="' + id + '">+</button></span></div>';
+    });
+    lines.innerHTML = html;
+    document.getElementById('count').textContent = count;
+    document.getElementById('total').textContent = fmt(total);
+    document.getElementById('empty').style.display = count ? 'none' : 'block';
+    document.getElementById('bar').classList.toggle('show', count > 0 && !sheet.classList.contains('open'));
+    document.getElementById('chosen-req').textContent = state.req.join(' · ');
+    document.querySelectorAll('#reqs input').forEach(function(c){ c.checked = state.req.indexOf(c.dataset.vi) > -1; });
+    document.querySelectorAll('.add').forEach(function(b){ b.classList.toggle('added', !!state.order[b.dataset.id]); });
+  }
+  function bump(id, d){
+    state.order[id] = Math.max(0, (state.order[id] || 0) + d);
+    if (!state.order[id]) delete state.order[id];
+    save(); render();
+  }
+  document.querySelectorAll('.add').forEach(function(b){ b.onclick = function(){ bump(b.dataset.id, 1); }; });
+  document.getElementById('lines').onclick = function(ev){
+    var b = ev.target.closest('button'); if (b) bump(b.dataset.id, Number(b.dataset.d));
+  };
+  document.querySelectorAll('#reqs input').forEach(function(c){
+    c.onchange = function(){
+      state.req = state.req.filter(function(r){ return r !== c.dataset.vi; });
+      if (c.checked) state.req.push(c.dataset.vi);
+      save(); render();
+    };
+  });
+  document.getElementById('open').onclick = function(){ sheet.classList.add('open'); window.scrollTo(0, 0); render(); };
+  document.getElementById('close').onclick = function(){ sheet.classList.remove('open'); render(); };
+  document.getElementById('clear').onclick = function(){ state.order = {}; state.req = []; save(); render(); };
+  render();
+})();
+</script>
+</body>
+</html>
