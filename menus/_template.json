@@ -1,0 +1,58 @@
+{
+  "slug": "ten-quan-khong-dau",
+  "is_trial": true,
+  "name": {
+    "vi": "Tên quán",
+    "en": "Restaurant name",
+    "ko": "식당 이름",
+    "zh": "餐厅名称"
+  },
+  "tagline": {
+    "vi": "",
+    "en": "",
+    "ko": "",
+    "zh": ""
+  },
+  "address": "Phường ..., TP.HCM",
+  "hours": "",
+  "languages": [
+    "en",
+    "vi",
+    "ko",
+    "zh"
+  ],
+  "usd_rate": 26000,
+  "categories": [
+    {
+      "id": "mains",
+      "name": {
+        "en": "Mains",
+        "vi": "Món chính",
+        "ko": "메인 요리",
+        "zh": "主食"
+      },
+      "items": [
+        {
+          "id": "mon-1",
+          "vi_name": "Tên món tiếng Việt",
+          "price": 50000,
+          "popular": false,
+          "spice": 0,
+          "veg": false,
+          "contains": [],
+          "name": {
+            "en": "",
+            "ko": "",
+            "zh": ""
+          },
+          "desc": {
+            "en": "",
+            "vi": "",
+            "ko": "",
+            "zh": ""
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,3 +1,4 @@
 config.local.json
 private/
 __pycache__/
+intake/

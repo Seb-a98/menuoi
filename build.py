@@ -68,6 +68,18 @@ UI = {
         "ko": "데모 — 설명을 위한 가상의 식당입니다",
         "zh": "演示 — 虚构餐厅，仅作示例",
     },
+    "trial": {
+        "en": "FREE PREVIEW by Menu Ơi — first dishes only",
+        "vi": "BẢN THỬ MIỄN PHÍ của Menu Ơi — chỉ gồm vài món đầu",
+        "ko": "Menu Ơi 무료 미리보기 — 일부 메뉴만 표시",
+        "zh": "Menu Ơi 免费预览 — 仅展示部分菜品",
+    },
+    "scan_full": {
+        "en": "Scan for the full menu in English · 한국어 · 中文",
+        "vi": "Quét mã để xem thực đơn đầy đủ 4 ngôn ngữ",
+        "ko": "전체 메뉴(한국어)는 QR을 스캔하세요",
+        "zh": "扫码查看中文完整菜单",
+    },
     "scan": {
         "en": "Scan for the menu — no app needed",
         "vi": "Quét mã để xem thực đơn",
@@ -177,7 +189,12 @@ def render_menu(menu: dict, menu_url: str) -> str:
                 "name": {lg: item_text(it, "name", lg) for lg in langs},
             }
 
-    demo = f'<div class="demo-banner">{t(UI["demo"], langs)}</div>' if menu.get("is_demo") else ""
+    demo = ""
+    if menu.get("is_demo"):
+        demo = f'<div class="demo-banner">{t(UI["demo"], langs)}</div>'
+    elif menu.get("is_trial"):
+        demo = f'<div class="demo-banner trial">{t(UI["trial"], langs)}</div>'
+    robots = '<meta name="robots" content="noindex">' if (menu.get("is_demo") or menu.get("is_trial")) else ""
     lang_buttons = "".join(
         f'<button type="button" class="lang" data-lang="{lg}" aria-pressed="{str(lg == default).lower()}">{LANG_LABEL[lg]}</button>'
         for lg in langs
@@ -201,6 +218,8 @@ def render_menu(menu: dict, menu_url: str) -> str:
 <title>{e(title)}</title>
 <meta name="description" content="{e(menu.get('tagline', {}).get('en', ''))}">
 <meta name="theme-color" content="#C8402A">
+{robots}
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C8402A'/%3E%3Ctext x='32' y='43' font-size='30' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E%C6%A0i%3C/text%3E%3C/svg%3E">
 <style>
 :root{{--chili:#C8402A;--herb:#2F7D4F;--rice:#FFF8EE;--ink:#1F1A17;--muted:#6B625C;--line:#EADFD2;--card:#fff}}
 *{{box-sizing:border-box}}
@@ -209,6 +228,7 @@ body{{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans"
 {hide_css}
 html.vi .not-vi{{display:none}}
 .demo-banner{{background:#3A2F28;color:#FFE9C7;text-align:center;font-size:.8rem;padding:.4rem;letter-spacing:.02em}}
+.demo-banner.trial{{background:var(--herb);color:#fff}}
 header{{padding:1.1rem 1rem .6rem;max-width:720px;margin:auto}}
 .brandline{{display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem}}
 h1{{font-size:1.5rem;margin:0}}
@@ -394,10 +414,78 @@ h1{{margin:0;font-size:15pt}} .labels{{font-size:12pt;font-weight:700;color:#C84
 """
 
 
-def build(base_url: str) -> list[Path]:
+def render_print(menu: dict, qr_svg: str, menu_url: str) -> str:
+    """A4 printable menu (open in browser → Print → Save as PDF)."""
+    langs = menu["languages"]
+    extra = [lg for lg in langs if lg not in ("vi", "en")]
+    name = menu["name"]
+    cats = []
+    for cat in menu["categories"]:
+        rows = []
+        for it in cat["items"]:
+            marks = ("🌶" * it.get("spice", 0)) + (" 🌱" if it.get("veg") else "") + (" ★" if it.get("popular") else "")
+            tags = [TAGS[tg]["en"] for tg in it.get("contains", []) if tg in TAGS]
+            others = " · ".join(e(it["name"][lg]) for lg in extra if it.get("name", {}).get(lg))
+            rows.append(f"""
+<div class="it">
+  <div class="top"><b>{e(it['vi_name'])}</b><span class="dots"></span><b>{vnd(it['price'])}</b></div>
+  <div class="en">{e(it['name'].get('en', ''))} <span class="mk">{marks}</span></div>
+  <div class="ds">{e(it.get('desc', {}).get('en', ''))}{(' <i>Contains: ' + e(', '.join(tags)) + '</i>') if tags else ''}</div>
+  {f'<div class="ot">{others}</div>' if others else ''}
+</div>""")
+        cat_title = " · ".join(e(cat["name"][lg]) for lg in ("vi", "en") if cat["name"].get(lg))
+        cats.append(f'<section><h2>{cat_title}</h2>{"".join(rows)}</section>')
+    banner = ""
+    if menu.get("is_demo"):
+        banner = f'<p class="note">{e(UI["demo"]["en"])}</p>'
+    elif menu.get("is_trial"):
+        banner = f'<p class="note">{e(UI["trial"]["en"])}</p>'
+    scan = "Quét mã · Scan · " + " · ".join(LANG_LABEL[lg] for lg in langs)
+    return f"""<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><title>Print menu — {e(name['vi'])}</title>
+<meta name="robots" content="noindex">
+<style>
+@page{{size:A4;margin:12mm}}
+body{{margin:0;font-family:system-ui,"Segoe UI",Roboto,"Noto Sans","Noto Sans KR","Noto Sans SC",sans-serif;color:#1F1A17;background:#eee}}
+.page{{max-width:210mm;margin:8mm auto;background:#fff;padding:12mm;box-sizing:border-box}}
+header{{display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #C8402A;padding-bottom:4mm;margin-bottom:4mm}}
+h1{{margin:0;font-size:20pt}} .sub{{margin:1mm 0 0;color:#6B625C;font-size:10pt}}
+.qr{{text-align:center;font-size:7pt;color:#6B625C;max-width:42mm}} .qr svg{{width:30mm;height:30mm}}
+.cols{{columns:2;column-gap:8mm}}
+section{{break-inside:avoid-column;margin-bottom:4mm}}
+h2{{font-size:11pt;color:#C8402A;margin:0 0 2mm;text-transform:uppercase;letter-spacing:.04em}}
+.it{{break-inside:avoid;margin-bottom:2.6mm}}
+.top{{display:flex;gap:2mm;font-size:10.5pt}} .dots{{flex:1;border-bottom:1px dotted #bbb;margin-bottom:1.2mm}}
+.en{{font-size:9.5pt;font-weight:600}} .mk{{font-weight:400}}
+.ds{{font-size:8pt;color:#3d3530;line-height:1.3}} .ds i{{color:#6B625C}}
+.ot{{font-size:8pt;color:#6B625C}}
+.note{{background:#F4EDE4;padding:2mm 3mm;font-size:8pt;margin:0 0 3mm}}
+footer{{margin-top:3mm;font-size:7.5pt;color:#6B625C;text-align:center}}
+.hint{{max-width:210mm;margin:6mm auto 0;font:13px system-ui;color:#444}}
+@media print{{body{{background:none}} .page{{margin:0;padding:0}} .hint{{display:none}}}}
+</style></head><body>
+<p class="hint">Bấm Ctrl+P → “Lưu dưới dạng PDF” để lưu thực đơn in. (Print → Save as PDF)</p>
+<div class="page">
+<header>
+  <div><h1>{e(name['vi'])}</h1><p class="sub">{e(name.get('en', ''))}{' · ' + e(menu['address']) if menu.get('address') else ''}</p></div>
+  <div class="qr">{qr_svg}<div>{scan}</div></div>
+</header>
+{banner}
+<div class="cols">{''.join(cats)}</div>
+<footer>🌶 spicy · 🌱 vegetarian · ★ popular · Prices in VND · Menu Ơi · {e(menu_url)}</footer>
+</div>
+</body></html>
+"""
+
+
+def build(base_url: str, only: str | None = None) -> list[Path]:
     built = []
     for path in sorted(MENUS.glob("*.json")):
+        if path.name.startswith("_"):
+            continue
         menu = json.loads(path.read_text(encoding="utf-8"))
+        if only and menu.get("slug") != only:
+            continue
         validate(menu, path.name)
         out = SITE / "m" / menu["slug"]
         out.mkdir(parents=True, exist_ok=True)
@@ -407,6 +495,8 @@ def build(base_url: str) -> list[Path]:
         qr.save(str(out / "qr.svg"), scale=8, border=2, dark="#1F1A17")
         svg_inline = qr.svg_inline(scale=8, border=2, dark="#1F1A17")
         (out / "card.html").write_text(render_card(menu, svg_inline, url), encoding="utf-8")
+        small_qr = qr.svg_inline(scale=4, border=1, dark="#1F1A17")
+        (out / "print.html").write_text(render_print(menu, small_qr, url), encoding="utf-8")
         built.append(out)
         print(f"built {menu['slug']}: {sum(len(c['items']) for c in menu['categories'])} dishes -> {out.relative_to(ROOT)}")
     return built
@@ -432,6 +522,11 @@ def validate(menu: dict, fname: str) -> None:
             for tg in it.get("contains", []):
                 if tg not in TAGS:
                     problems.append(f"{it['id']}: unknown tag '{tg}'")
+    n_items = sum(len(c.get("items", [])) for c in menu.get("categories", []))
+    if menu.get("is_trial") and n_items > 10:
+        problems.append(f"trial menus are limited to 10 dishes (has {n_items})")
+    if menu.get("is_demo") and menu.get("is_trial"):
+        problems.append("choose is_demo OR is_trial, not both")
     if problems:
         sys.exit(f"{fname}:\n  " + "\n  ".join(problems))
 
@@ -439,4 +534,6 @@ def validate(menu: dict, fname: str) -> None:
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--base-url", default="http://localhost:8765")
-    build(ap.parse_args().base_url)
+    ap.add_argument("--only", help="build just this slug")
+    args = ap.parse_args()
+    build(args.base_url, args.only)
